@@ -1,0 +1,246 @@
+#usda 1.0
+(
+    defaultPrim = "Head"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Head"
+{
+    def Cube "Leg0"
+    {
+        color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+        double size = 1
+        float3 xformOp:scale = (0.128, 0.225, 0.79)
+        double3 xformOp:translate = (-0.78, 0, 0.349)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Cap0"
+    {
+        color3f[] primvars:displayColor = [(0.008, 0.4, 0.46)]
+        double size = 1
+        float3 xformOp:scale = (0.18, 0.32, 0.055)
+        double3 xformOp:translate = (-0.78, 0, -0.022)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Leg1"
+    {
+        color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+        double size = 1
+        float3 xformOp:scale = (0.128, 0.225, 0.79)
+        double3 xformOp:translate = (0.78, 0, 0.349)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Cap1"
+    {
+        color3f[] primvars:displayColor = [(0.008, 0.4, 0.46)]
+        double size = 1
+        float3 xformOp:scale = (0.18, 0.32, 0.055)
+        double3 xformOp:translate = (0.78, 0, -0.022)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Bridge"
+    {
+        color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+        double size = 1
+        float3 xformOp:scale = (1.718, 0.277, 0.234)
+        double3 xformOp:translate = (0, 0.054, 0.781)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cylinder "Rail0"
+    {
+        uniform token axis = "X"
+        double height = 1.57
+        color3f[] primvars:displayColor = [(0.42, 0.51, 0.57)]
+        double radius = 0.028
+        double3 xformOp:translate = (0, -0.103, 0.73)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "Rail1"
+    {
+        uniform token axis = "X"
+        double height = 1.57
+        color3f[] primvars:displayColor = [(0.42, 0.51, 0.57)]
+        double radius = 0.028
+        double3 xformOp:translate = (0, -0.103, 0.845)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cube "Guard"
+    {
+        color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+        double size = 1
+        float3 xformOp:scale = (1.52, 0.028, 0.052)
+        double3 xformOp:translate = (0, -0.088, 0.786)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "X"
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Xform "Z"
+        {
+            double3 xformOp:translate = (0, 0, 0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "Drive"
+            {
+                color3f[] primvars:displayColor = [(0.008, 0.4, 0.46)]
+                double size = 1
+                float3 xformOp:scale = (0.35, 0.36, 0.392)
+                double3 xformOp:translate = (0, 0, 0.583)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Cover"
+            {
+                color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                double size = 1
+                float3 xformOp:scale = (0.305, 0.025, 0.323)
+                double3 xformOp:translate = (0, -0.188, 0.58)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Slot0"
+            {
+                color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                double size = 1
+                float3 xformOp:scale = (0.22, 0.012, 0.012)
+                double3 xformOp:translate = (0, -0.203, 0.63)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Slot1"
+            {
+                color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                double size = 1
+                float3 xformOp:scale = (0.22, 0.012, 0.012)
+                double3 xformOp:translate = (0, -0.203, 0.659)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Slot2"
+            {
+                color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                double size = 1
+                float3 xformOp:scale = (0.22, 0.012, 0.012)
+                double3 xformOp:translate = (0, -0.203, 0.6880000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Slot3"
+            {
+                color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                double size = 1
+                float3 xformOp:scale = (0.22, 0.012, 0.012)
+                double3 xformOp:translate = (0, -0.203, 0.717)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Mesh "ID"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164]
+                point3f[] points = [(-0.06622176, 0, -0.017267203), (-0.06622176, 0, -0.009713841), (-0.0876188, 0, -0.009713841), (-0.1, 0, -0.011217865), (-0.1, 0, -0.017267203), (-0.0876188, 0, -0.009713841), (-0.09941002, 0, 0.021505063), (-0.09941002, 0, 0.013943391), (-0.079201244, 0, 0.013943391), (-0.06682005, 0, 0.015455726), (-0.06682005, 0, 0.021505063), (-0.079201244, 0, 0.013943391), (-0.06622176, 0, -0.017267203), (-0.0876188, 0, -0.009713841), (-0.1, 0, -0.017267203), (-0.09941002, 0, 0.021505063), (-0.079201244, 0, 0.013943391), (-0.06682005, 0, 0.021505063), (-0.1, 0, -0.011217865), (-0.0876188, 0, -0.009713841), (-0.079201244, 0, 0.013943391), (-0.06682005, 0, 0.015455726), (-0.079201244, 0, 0.013943391), (-0.0876188, 0, -0.009713841), (-0.026802389, 0, -0.022203064), (-0.021060504, 0, -0.022203064), (-0.013141521, 0, 0.021505063), (-0.007374708, 0, 0.021505063), (-0.013141521, 0, 0.021505063), (-0.021060504, 0, -0.022203064), (0.051764738, 0, -0.017696183), (0.05766035, 0, -0.015078681), (0.05090626, 0, -0.010465853), (0.048164114, 0, -0.01802337), (0.051764738, 0, -0.017696183), (0.048164114, 0, -0.011217865), (0.036347963, 0, -0.0127883665), (0.038644508, 0, -0.015078681), (0.043568943, 0, -0.008209815), (0.033231888, 0, -0.0064544273), (0.036347963, 0, -0.0127883665), (0.043568943, 0, -0.008209815), (0.036347963, 0, 0.01696806), (0.033231888, 0, 0.010632044), (0.043568943, 0, 0.012397819), (0.038644508, 0, 0.019258374), (0.036347963, 0, 0.01696806), (0.043568943, 0, 0.012397819), (0.033231888, 0, -0.0064544273), (0.042534407, 0, -0.0041090627), (0.032193195, 0, 0.0020773825), (0.04218956, 0, 0.0021604777), (0.032193195, 0, 0.0020773825), (0.042534407, 0, -0.0041090627), (0.048164114, 0, 0.022203064), (0.044552583, 0, 0.021875877), (0.048164114, 0, 0.01537263), (0.05766035, 0, 0.019258374), (0.051764738, 0, 0.021875877), (0.050922878, 0, 0.014628927), (0.053773046, 0, 0.008355232), (0.06307141, 0, 0.010632044), (0.052750975, 0, 0.012397819), (0.06307141, 0, -0.0064544273), (0.0641101, 0, 0.0020773825), (0.05376889, 0, -0.0041090627), (0.059955336, 0, -0.0127883665), (0.052734356, 0, -0.008209815), (0.05766035, 0, -0.015078681), (0.045407426, 0, -0.010465853), (0.043568943, 0, -0.008209815), (0.038644508, 0, -0.015078681), (0.032193195, 0, 0.0020773825), (0.042534407, 0, 0.008355232), (0.033231888, 0, 0.010632044), (0.042534407, 0, 0.008355232), (0.043568943, 0, 0.012397819), (0.033231888, 0, 0.010632044), (0.050922878, 0, 0.014628927), (0.051764738, 0, 0.021875877), (0.048164114, 0, 0.01537263), (0.05411374, 0, 0.0021604777), (0.0641101, 0, 0.0020773825), (0.053773046, 0, 0.008355232), (0.042534407, 0, 0.008355232), (0.032193195, 0, 0.0020773825), (0.04218956, 0, 0.0021604777), (0.038644508, 0, 0.019258374), (0.043568943, 0, 0.012397819), (0.045407426, 0, 0.014628927), (0.043568943, 0, -0.008209815), (0.042534407, 0, -0.0041090627), (0.033231888, 0, -0.0064544273), (0.038644508, 0, 0.019258374), (0.045407426, 0, 0.014628927), (0.044552583, 0, 0.021875877), (0.044552583, 0, -0.017696183), (0.045407426, 0, -0.010465853), (0.038644508, 0, -0.015078681), (0.048164114, 0, 0.01537263), (0.044552583, 0, 0.021875877), (0.045407426, 0, 0.014628927), (0.045407426, 0, -0.010465853), (0.044552583, 0, -0.017696183), (0.048164114, 0, -0.011217865), (0.048164114, 0, 0.022203064), (0.048164114, 0, 0.01537263), (0.051764738, 0, 0.021875877), (0.048164114, 0, -0.01802337), (0.048164114, 0, -0.011217865), (0.044552583, 0, -0.017696183), (0.05766035, 0, 0.019258374), (0.050922878, 0, 0.014628927), (0.052750975, 0, 0.012397819), (0.05090626, 0, -0.010465853), (0.048164114, 0, -0.011217865), (0.051764738, 0, -0.017696183), (0.05766035, 0, 0.019258374), (0.052750975, 0, 0.012397819), (0.059955336, 0, 0.01696806), (0.052734356, 0, -0.008209815), (0.05090626, 0, -0.010465853), (0.05766035, 0, -0.015078681), (0.059955336, 0, 0.01696806), (0.052750975, 0, 0.012397819), (0.06307141, 0, 0.010632044), (0.06307141, 0, -0.0064544273), (0.052734356, 0, -0.008209815), (0.059955336, 0, -0.0127883665), (0.06307141, 0, 0.010632044), (0.053773046, 0, 0.008355232), (0.0641101, 0, 0.0020773825), (0.05376889, 0, -0.0041090627), (0.052734356, 0, -0.008209815), (0.06307141, 0, -0.0064544273), (0.05411374, 0, 0.0021604777), (0.05376889, 0, -0.0041090627), (0.0641101, 0, 0.0020773825), (0.07265334, 0, 0.01963542), (0.07265334, 0, 0.012829915), (0.08171903, 0, 0.014699559), (0.09116697, 0, 0.021505063), (0.08166087, 0, 0.021505063), (0.08171903, 0, 0.014699559), (0.1, 0, -0.017267203), (0.1, 0, -0.010361983), (0.09116697, 0, -0.010361983), (0.072886005, 0, -0.010361983), (0.072886005, 0, -0.017267203), (0.08171903, 0, -0.010361983), (0.07265334, 0, 0.01963542), (0.08171903, 0, 0.014699559), (0.08166087, 0, 0.021505063), (0.1, 0, -0.017267203), (0.08171903, 0, -0.010361983), (0.072886005, 0, -0.017267203), (0.09116697, 0, 0.021505063), (0.08171903, 0, 0.014699559), (0.09116697, 0, -0.010361983), (0.08171903, 0, -0.010361983), (0.1, 0, -0.017267203), (0.09116697, 0, -0.010361983), (0.08171903, 0, -0.010361983), (0.09116697, 0, -0.010361983), (0.08171903, 0, 0.014699559)]
+                color3f[] primvars:displayColor = [(0.018, 0.124, 0.227)]
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0, -0.203, 0.512)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Ring0"
+            {
+                uniform token axis = "Z"
+                double height = 0.09
+                color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                double radius = 0.145
+                double3 xformOp:translate = (0, 0, 0.36)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Ring1"
+            {
+                uniform token axis = "Z"
+                double height = 0.114
+                color3f[] primvars:displayColor = [(0.42, 0.51, 0.57)]
+                double radius = 0.126
+                double3 xformOp:translate = (0, 0, 0.28)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Ring2"
+            {
+                uniform token axis = "Z"
+                double height = 0.06
+                color3f[] primvars:displayColor = [(0.018, 0.124, 0.227)]
+                double radius = 0.107
+                double3 xformOp:translate = (0, 0, 0.197)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Ring3"
+            {
+                uniform token axis = "Z"
+                double height = 0.032
+                color3f[] primvars:displayColor = [(1, 0.34, 0.025)]
+                double radius = 0.088
+                double3 xformOp:translate = (0, 0, 0.155)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "Spindle"
+            {
+                float xformOp:rotateZ = 0
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+                def Cylinder "Chuck"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.07
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.064
+                    double3 xformOp:translate = (0, 0, 0.105)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Bit"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.07
+                    color3f[] primvars:displayColor = [(0.42, 0.51, 0.57)]
+                    double radius = 0.022
+                    double3 xformOp:translate = (0, 0, 0.035)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Index"
+                {
+                    color3f[] primvars:displayColor = [(1, 0.34, 0.025)]
+                    double size = 1
+                    float3 xformOp:scale = (0.023, 0.007, 0.055)
+                    double3 xformOp:translate = (0, -0.064, 0.105)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+        }
+
+        def Cube "Saddle"
+        {
+            color3f[] primvars:displayColor = [(0.018, 0.124, 0.227)]
+            double size = 1
+            float3 xformOp:scale = (0.47, 0.07, 0.312)
+            double3 xformOp:translate = (0, -0.152, 0.782)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

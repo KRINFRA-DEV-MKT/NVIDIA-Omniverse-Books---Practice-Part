@@ -1,8 +1,8 @@
 # 충북대학교 NVIDIA Omniverse 교육 · 실습 시작하기
 
-1일차에는 형상을 조립하고, 2일차에는 조건을 바꿔 운동을 측정합니다. 마지막에 충돌과 열해석 결과를 읽고 조별 설계 검토를 진행합니다.
+1일차에는 형상을 조립하고, 2일차에는 조건을 바꿔 운동을 측정합니다. 조별 설계 검토 후 해석 결과를 읽고 CNC 경보의 원인을 추적합니다.
 
-**수업 전** · [강사용 진행표](docs/MECHANICS.md) · [기본 환경](docs/SETUP.md) · [Kit-CAE 파일 생성](cae/README.md) · [교육생 기록지](docs/WORKSHEET.md)
+**수업 전** · [강사용 진행표](docs/DAY2.md) · [기본 환경](docs/SETUP.md) · [Kit-CAE 파일 생성](cae/README.md) · [교육생 기록지](docs/WORKSHEET.md)
 
 [차량 10대](../Ch.1/Fleet.md) · [낙하 시험 장면](impact_lab/DropLab.usda) · [충돌·열해석](cae/README.md) · [협업](day2/part8_nucleus/GUIDE.md)
 
@@ -20,15 +20,17 @@
 
 ## Day 2
 
-| 시간 | Part | 자료 |
+[강사 진행 대본과 실습 질문](docs/DAY2.md) · [물리 실험 상세](docs/MECHANICS.md)
+
+| 시간 | 실습 | 자료 |
 |---|---|---|
-| 09:30 ~ 11:00 | 1. 물리 시뮬레이션과 필요 속성 · 2. Collider, Rigid Body, Mass | [Ch.1](../Ch.1/ReadMe.md) · [Ch.2 센서 모듈](../Ch.2/KukaArm1.usda) |
-| 11:15 ~ 12:30 | 3. Simulation Ready Asset · 4. CAD Import, Hierarchy 구조화 | [Ch.3 원본](../Ch.3/BX200L-C001.usd) · [물성 적용본](../Ch.3/BX200L-C001_ver2.usd) |
-| 13:30 ~ 14:10 | 5. Script Editor로 주행 결과 조회 및 시험 조건 변경 | [진행표](docs/MECHANICS.md) · [17번](scripts/17_fleet_snapshot.py) · [15번](scripts/15_drop_setup.py) |
-| 14:10 ~ 15:00 | 6. 낙하 시험 자동화와 반등 그래프 | [16번](scripts/16_drop_measure.py) · [측정 예시](impact_lab/reference/gap.svg) |
-| 15:15 ~ 16:20 | 7. 가상 센서, 범퍼 충돌, GB300 열 분포 | [실습 순서](cae/README.md) |
-| 16:20 ~ 16:50 | 8. USD 구조화와 Nucleus 협업 | [조별 실습](day2/part8_nucleus/GUIDE.md) |
-| 16:50 ~ 17:00 | Q&A | 조건·관찰·한계 한 문장씩 발표 |
+| 09:30 ~ 10:05 | 2륜에서 4륜으로 확장하고 ROS 2로 주행 | [로봇](../Ch.1/ReadMe.md) · [rqt](../Ch.1/ROS_CONTROL.sh) |
+| 10:05 ~ 11:00 | 마찰과 무게중심, 관성, 반발계수 | [차량 10대](../Ch.1/Fleet.md) · [낙하 시험](impact_lab/DropLab.usda) |
+| 11:15 ~ 12:30 | CAD와 물리 모델 비교, Nucleus 설계 검토, 여유 시 CNC 시연 | [조별 실습](day2/part8_nucleus/GUIDE.md) |
+| 13:30 ~ 15:00 | Kit-CAE ① 범퍼 ② GB300 ③ 날개 ④ 자동차 공력 | [네 예제](docs/KIT_CAE.md) · [준비](cae/README.md) |
+| 15:15 ~ 15:55 | Prim 순회와 낙하 시험 자동화 | [18번](scripts/18_inspect_lab.py) · [15번](scripts/15_drop_setup.py) · [16번](scripts/16_drop_measure.py) |
+| 15:55 ~ 16:45 | CNC 모의 신호와 공구 동작, 경보 해제 | [CNC 실행](exts/cbnu.cnc/README.md) |
+| 16:45 ~ 17:00 | 센서 배치 제안과 Q&A | [교육생 기록지](docs/WORKSHEET.md) |
 
 두 날 모두 11:00~11:15와 15:00~15:15는 휴식, 12:30~13:30은 점심입니다. 블록 안의 세부 분 단위 배분은 권장안입니다.
 

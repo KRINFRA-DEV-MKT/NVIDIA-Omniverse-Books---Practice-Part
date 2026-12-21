@@ -1,0 +1,16 @@
+[package]
+version = "1.0.0"
+title = "CBNU CNC Lab"
+description = "Three-axis virtual machining cell, NC program and simulated process signals"
+category = "Education"
+keywords = ["CNC", "Digital Twin", "OpenUSD"]
+readme = "README.md"
+
+[dependencies]
+"omni.kit.uiapp" = {}
+"omni.usd" = {}
+"omni.timeline" = {}
+"omni.kit.menu.utils" = {}
+
+[[python.module]]
+name = "cbnu.cnc"
