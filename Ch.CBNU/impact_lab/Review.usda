@@ -1,0 +1,12 @@
+#usda 1.0
+over "World"
+{
+    over "B"
+    {
+        over "Ball"
+        {
+            color3f[] primvars:displayColor = [(0.01, 0.76, 0.74)]
+            custom string lab:review = "Pending"
+        }
+    }
+}

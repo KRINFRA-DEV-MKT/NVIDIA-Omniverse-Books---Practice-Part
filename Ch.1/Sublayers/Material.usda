@@ -1,0 +1,236 @@
+#usda 1.0
+
+over "World"
+{
+    def "Looks"
+    {
+        def Material "Orange"
+        {
+            token outputs:surface.connect = </World/Looks/Orange/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.18, 0.015)
+                float inputs:metallic = 0.25
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "Rubber"
+        {
+            token outputs:surface.connect = </World/Looks/Rubber/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.024, 0.029, 0.038)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "Steel"
+        {
+            token outputs:surface.connect = </World/Looks/Steel/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.32, 0.4, 0.5)
+                float inputs:metallic = 0.7
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "White"
+        {
+            token outputs:surface.connect = </World/Looks/White/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.93, 0.93, 0.93)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "Road"
+        {
+            token outputs:surface.connect = </World/Looks/Road/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.13, 0.16, 0.2)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+    }
+
+    over "Robot"
+    {
+        over "body"
+        {
+            over "Cube" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Orange>
+            }
+
+            over "axle_front_left" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "axle_front_right" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "axle_rear_left" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "axle_rear_right" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "nose" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/White>
+            }
+        }
+
+        over "wheel_front_left"
+        {
+            over "tire" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Rubber>
+            }
+
+            over "hub" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "marker" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/White>
+            }
+        }
+
+        over "wheel_front_right"
+        {
+            over "tire" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Rubber>
+            }
+
+            over "hub" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "marker" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/White>
+            }
+        }
+
+        over "wheel_rear_left"
+        {
+            over "tire" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Rubber>
+            }
+
+            over "hub" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "marker" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/White>
+            }
+        }
+
+        over "wheel_rear_right"
+        {
+            over "tire" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Rubber>
+            }
+
+            over "hub" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+            }
+
+            over "marker" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/White>
+            }
+        }
+    }
+
+    over "Lane" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/White>
+    }
+
+    over "Ground" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/Road>
+    }
+}
+

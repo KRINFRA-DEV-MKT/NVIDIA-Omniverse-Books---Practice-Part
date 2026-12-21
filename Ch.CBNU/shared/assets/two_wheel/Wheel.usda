@@ -1,0 +1,52 @@
+#usda 1.0
+(
+    defaultPrim = "Wheel"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Wheel"
+{
+    def Cylinder "Tire"
+    {
+        uniform token axis = "Y"
+        double height = 0.42
+        color3f[] primvars:displayColor = [(0.018, 0.024, 0.032)]
+        double radius = 0.5
+    }
+
+    def Cylinder "Hub"
+    {
+        uniform token axis = "Y"
+        double height = 0.44
+        color3f[] primvars:displayColor = [(0.23, 0.29, 0.35)]
+        double radius = 0.32
+    }
+
+    def Cylinder "Cap"
+    {
+        uniform token axis = "Y"
+        double height = 0.48
+        color3f[] primvars:displayColor = [(0.95, 0.25, 0.012)]
+        double radius = 0.124
+    }
+
+    def Cube "Mark0"
+    {
+        color3f[] primvars:displayColor = [(0.97, 0.97, 0.97)]
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.01, 0.135)
+        double3 xformOp:translate = (0, -0.225, 0.22)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Mark2"
+    {
+        color3f[] primvars:displayColor = [(0.97, 0.97, 0.97)]
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.01, 0.135)
+        double3 xformOp:translate = (0, 0.225, 0.22)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+

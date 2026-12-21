@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="BX200L_C001">
+  <joint name="joint1" type="revolute">
+    <origin xyz="0.0 0.0 0.53" rpy="0. 0. 0." />
+    <parent link="link0" />
+    <child link="link1" />
+    <axis xyz="0. 0. 1." />
+    <limit lower="-2.7925268032" upper="2.7925268032" effort="11000.0" velocity="1.8325957146" />
+  </joint>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0.0 0.2 0.0" rpy="0. 0. 0." />
+    <parent link="link1" />
+    <child link="link2" />
+    <axis xyz="1. 0. 0." />
+    <limit lower="-1.0471975512" upper="1.3264502315" effort="16000.0" velocity="1.5707963268" />
+  </joint>
+  <joint name="joint3" type="revolute">
+    <origin xyz="0.0 0.0 1.16" rpy="0. 0. 0." />
+    <parent link="link2" />
+    <child link="link3" />
+    <axis xyz="1. 0. 0." />
+    <limit lower="-1.308996939" upper="1.5707963268" effort="9500.0" velocity="1.745329252" />
+  </joint>
+  <joint name="joint4" type="revolute">
+    <origin xyz="0.0 0.67 0.23" rpy="0. 0. 0." />
+    <parent link="link3" />
+    <child link="link4" />
+    <axis xyz="0. 1. 0." />
+    <limit lower="-3.6651914292" upper="3.6651914292" effort="1334.0" velocity="2.0943951024" />
+  </joint>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0.0 0.58 0.0" rpy="0. 0. 0." />
+    <parent link="link4" />
+    <child link="link5" />
+    <axis xyz="1. 0. 0." />
+    <limit lower="-2.181661565" upper="2.181661565" effort="1334.0" velocity="2.0943951024" />
+  </joint>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0.0 0.225 0.0" rpy="0. 0. 0." />
+    <parent link="link5" />
+    <child link="link6" />
+    <axis xyz="0. 1. 0." />
+    <limit lower="-3.6651914292" upper="3.6651914292" effort="588.0" velocity="3.490658504" />
+  </joint>
+  <link name="link0" />
+  <link name="link1" />
+  <link name="link2" />
+  <link name="link3" />
+  <link name="link4" />
+  <link name="link5" />
+  <link name="link6" />
+</robot>

@@ -1,0 +1,1138 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Perspective = {
+                double3 position = (-22, 0, 26)
+                double3 target = (4, 0, 0)
+            }
+            string boundCamera = "/World/Overview"
+        }
+    }
+    defaultPrim = "World"
+    endTimeCode = 3600
+    framesPerSecond = 60
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @Sublayers/FleetDrive.usda@,
+        @Sublayers/FleetTrack.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Car1A" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 18, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.06
+            float physics:restitution = 0
+            float physics:staticFriction = 0.06
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1A/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1A/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (0.01, 0.76, 0.74)
+                }
+            }
+        }
+    }
+
+    def Xform "Car1B" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 14, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.06
+            float physics:restitution = 0
+            float physics:staticFriction = 0.06
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1B/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car1B/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0.42, 0.18)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0.42, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0.42, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (1, 0.34, 0.025)
+                }
+            }
+        }
+    }
+
+    def Xform "Car2A" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 10, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.18
+            float physics:restitution = 0
+            float physics:staticFriction = 0.18
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2A/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2A/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (0.01, 0.76, 0.74)
+                }
+            }
+        }
+    }
+
+    def Xform "Car2B" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 6, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.18
+            float physics:restitution = 0
+            float physics:staticFriction = 0.18
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2B/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car2B/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0.42, 0.18)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0.42, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0.42, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (1, 0.34, 0.025)
+                }
+            }
+        }
+    }
+
+    def Xform "Car3A" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 2, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.35
+            float physics:restitution = 0
+            float physics:staticFriction = 0.35
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3A/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3A/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (0.01, 0.76, 0.74)
+                }
+            }
+        }
+    }
+
+    def Xform "Car3B" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, -2, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.35
+            float physics:restitution = 0
+            float physics:staticFriction = 0.35
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3B/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car3B/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0.42, 0.18)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0.42, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0.42, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (1, 0.34, 0.025)
+                }
+            }
+        }
+    }
+
+    def Xform "Car4A" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, -6, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.6
+            float physics:restitution = 0
+            float physics:staticFriction = 0.6
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4A/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4A/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (0.01, 0.76, 0.74)
+                }
+            }
+        }
+    }
+
+    def Xform "Car4B" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, -10, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.6
+            float physics:restitution = 0
+            float physics:staticFriction = 0.6
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4B/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car4B/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0.42, 0.18)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0.42, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0.42, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (1, 0.34, 0.025)
+                }
+            }
+        }
+    }
+
+    def Xform "Car5A" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, -14, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5A/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5A/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5A/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (0.01, 0.76, 0.74)
+                }
+            }
+        }
+    }
+
+    def Xform "Car5B" (
+        prepend references = @Sublayers/FleetVehicle.usda@
+    )
+    {
+        double3 xformOp:translate = (0, -18, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Material "TireGrip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+            token physxMaterial:frictionCombineMode = "multiply"
+        }
+
+        over "Robot"
+        {
+            over "wheel_front_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5B/TireGrip>
+                }
+            }
+
+            over "wheel_front_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_left"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5B/TireGrip>
+                }
+            }
+
+            over "wheel_rear_right"
+            {
+                over "contact"
+                {
+                    rel material:binding:physics = </World/Car5B/TireGrip>
+                }
+            }
+
+            over "body"
+            {
+                point3f physics:centerOfMass = (0, 0.42, 0.18)
+                float3 physics:diagonalInertia = (1.25, 4.25, 5)
+                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                def Cylinder "CoM"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.019
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double radius = 0.077
+                    double3 xformOp:translate = (0, 0.42, 0.26)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Dot"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.012
+                    color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+                    double radius = 0.04
+                    double3 xformOp:translate = (0, 0.42, 0.274)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Arrow0"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = -40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, 0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+
+                def Cube "Arrow1"
+                {
+                    color3f[] primvars:displayColor = [(0.84, 0.89, 0.91)]
+                    double size = 1
+                    float xformOp:rotateZ = 40
+                    float3 xformOp:scale = (0.32, 0.068, 0.02)
+                    double3 xformOp:translate = (0.62, -0.1, 0.265)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Looks"
+        {
+            over "Orange"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (1, 0.34, 0.025)
+                }
+            }
+        }
+    }
+}
+

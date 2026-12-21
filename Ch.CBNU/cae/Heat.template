@@ -1,0 +1,104 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 0.01
+    upAxis = "Z"
+    subLayers = [@Kit_GB300.usda@]
+)
+over "World"
+{
+    def Volume "Heat" (
+        prepend apiSchemas = ["CaeVizOperatorAPI", "CaeVizIndeXVolumeAPI", "CaeVizDatasetVoxelizationAPI:source", "CaeVizDatasetSelectionAPI:source", "CaeVizFieldSelectionAPI:colors", "MaterialBindingAPI", "CaeVizRescaleRangeAPI:colors", "CaeVizConfigureXACShaderAPI:colors"]
+        customData = {
+            dictionary cae = {
+                dictionary viz = {
+                    float last_voxel_size = 2.4692676
+                }
+            }
+            dictionary "nvindex.renderSettings" = {
+                float samplingDistance = 2.4692676
+            }
+        }
+    )
+    {
+        rel cae:viz:configure_xac_shader:colors:attribIdxIncludes = </World/Heat/Material/VolumeShader.inputs:attrib_idx>
+        rel cae:viz:configure_xac_shader:colors:sampleModeIncludes = </World/Heat/Material/VolumeShader.inputs:mode>
+        rel cae:viz:configure_xac_shader:colors:timeCodesIncludes = </World/Heat/Material/VolumeShader.inputs:time_codes>
+        rel cae:viz:configure_xac_shader:colors:voxelSizeIncludes = </World/Heat/Material/VolumeShader.inputs:voxel_size>
+        rel cae:viz:dataset_selection:source:target = </World/Thermal/Base/Zone/Elements>
+        uniform int cae:viz:dataset_voxelization:source:maxResolution = 128
+        token[] cae:viz:field_selection:colors:fieldNames = ["Temperature"]
+        token cae:viz:rescale_range:colors:rescaleMode = "disable"
+        bool cae:viz:operator:enabled = 1
+        rel cae:viz:rescale_range:colors:includes = </World/Heat/Material/Colormap.domain>
+        custom rel field:importer = </World/Heat/Importer>
+        rel material:binding = </World/Heat/Material>
+        custom bool nvindex:composite = 0
+        custom token nvindex:type = "vdb"
+        custom bool omni:rtx:skip = 1
+        custom token outputs:volume
+
+        def FieldAsset "Importer"
+        {
+        }
+
+        def Material "Material"
+        {
+            token outputs:nvindex:compute.connect = </World/Heat/Material/DataLoader.outputs:compute>
+            token outputs:nvindex:volume.connect = </World/Heat/Material/VolumeShader.outputs:volume>
+
+            def Colormap "Colormap" (
+                prepend apiSchemas = ["CaeVizColormapTextureAPI"]
+            )
+            {
+                uniform string cae:viz:colormapTexture:identifier = "6cf5b7d00431"
+                custom string colormapSource = "rgbaPoints"
+                custom float2 domain = (31, 37)
+                custom token domainBoundaryMode = "clampToEdge"
+                custom token outputs:colormap
+                custom float4[] rgbaPoints = [(0.2, 0.3, 0.8, 0), (1, 0.76, 0.01, 0.12), (0.92, 0.035, 0.02, 0.52)]
+                custom float[] xPoints = [0, 0.5, 1]
+            }
+
+            def Shader "DataLoader"
+            {
+                uniform token info:id = "nv::omni::cae::index.PythonComputeTask"
+                uniform token info:implementationSource = "id"
+                bool inputs:enabled = 0
+                token outputs:compute
+            }
+
+            def Shader "VolumeShader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:xac:sourceAsset = @cae/xac/basic.xac@
+                int2 inputs:attrib_idx = (0, -1) (
+                    customData = {
+                        int "nvindex.param" = 2
+                    }
+                    doc = "Attribute indices: (current, next). Set next to -1 to disable interpolation."
+                )
+                token inputs:colormap.connect = </World/Heat/Material/Colormap.outputs:colormap>
+                int inputs:mode = 0 (
+                    customData = {
+                        int "nvindex.param" = 1
+                    }
+                    doc = "Specifies the mode. 0 is float, 1 is vector (vec3f)."
+                )
+                float3 inputs:time_codes = (0, 0, 0) (
+                    customData = {
+                        int "nvindex.param" = 3
+                    }
+                    doc = "Time codes: (current, next, raw) for interpolation."
+                )
+                float3 inputs:voxel_size = (2.4692676, 2.4692676, 2.4692676) (
+                    customData = {
+                        int "nvindex.param" = 0
+                    }
+                    doc = "Specifies the voxel size for the volume (if applicable)."
+                )
+                token outputs:volume
+            }
+        }
+    }
+}

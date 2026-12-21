@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "Anvil"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Anvil"
+{
+    def Cylinder "Socket"
+    {
+        uniform token axis = "Z"
+        double height = 0.09
+        color3f[] primvars:displayColor = [(0.025, 0.046, 0.077)]
+        double radius = 0.31
+        double3 xformOp:translate = (0, 0, 0.286)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "Collar"
+    {
+        uniform token axis = "Z"
+        double height = 0.018
+        color3f[] primvars:displayColor = [(1, 0.34, 0.025)]
+        double radius = 0.275
+        double3 xformOp:translate = (0, 0, 0.34)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "Face" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.081
+        color3f[] primvars:displayColor = [(0.42, 0.51, 0.57)]
+        double radius = 0.265
+        double3 xformOp:translate = (0, 0, 0.3895)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+

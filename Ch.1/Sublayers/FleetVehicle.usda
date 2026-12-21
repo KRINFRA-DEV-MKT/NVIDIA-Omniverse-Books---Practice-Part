@@ -1,0 +1,20 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @Physics.usda@,
+        @Material.usda@,
+        @Base.usda@
+    ]
+)
+
+over "World"
+{
+    over "PhysicsScene" (active = false) {}
+    over "Ground" (active = false) {}
+    over "Lane" (active = false) {}
+    over "Sun" (active = false) {}
+    over "Sky" (active = false) {}
+}

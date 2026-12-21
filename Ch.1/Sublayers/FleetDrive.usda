@@ -1,0 +1,808 @@
+#usda 1.0
+
+over "World"
+{
+        def OmniGraph "Drive"
+        {
+            token evaluationMode = "Automatic"
+            token evaluator:type = "execution"
+            token fabricCacheBacking = "StageWithoutHistory"
+            int2 fileFormatVersion = (1, 9)
+            token pipelineStage = "pipelineStageSimulation"
+
+            def OmniGraphNode "Tick"
+            {
+                token node:type = "omni.graph.action.OnPlaybackTick"
+                int node:typeVersion = 2
+                custom double outputs:deltaSeconds
+                custom double outputs:frame
+                custom uint outputs:tick (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom double outputs:time
+                uniform float2 ui:nodegraph:node:pos = (-400, 20)
+            }
+
+            def OmniGraphNode "DifferentialController"
+            {
+                custom double inputs:angularVelocity = 0
+                prepend double inputs:angularVelocity.connect = </World/Drive/AngularSpeed.outputs:product>
+                custom double inputs:dt
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom double inputs:linearVelocity = 0
+                prepend double inputs:linearVelocity.connect = </World/Drive/LinearSpeed.outputs:product>
+                custom double inputs:maxAcceleration
+                custom double inputs:maxAngularAcceleration
+                custom double inputs:maxAngularSpeed
+                custom double inputs:maxDeceleration
+                custom double inputs:maxLinearSpeed
+                custom double inputs:maxWheelSpeed
+                custom double inputs:wheelDistance = 1.72
+                custom double inputs:wheelRadius = 0.5
+                token node:type = "isaacsim.robot.wheeled_robots.DifferentialController"
+                int node:typeVersion = 1
+                custom double[] outputs:velocityCommand
+                uniform float2 ui:nodegraph:node:pos = (-100, 20)
+            }
+
+            def OmniGraphNode "Car1A_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car1A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (360, -680)
+            }
+
+            def OmniGraphNode "Car1A_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car1A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (740, -680)
+            }
+
+            def OmniGraphNode "Car1B_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car1B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (360, -330)
+            }
+
+            def OmniGraphNode "Car1B_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car1B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (740, -330)
+            }
+
+            def OmniGraphNode "Car2A_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car2A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (360, 20)
+            }
+
+            def OmniGraphNode "Car2A_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car2A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (740, 20)
+            }
+
+            def OmniGraphNode "Car2B_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car2B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (360, 370)
+            }
+
+            def OmniGraphNode "Car2B_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car2B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (740, 370)
+            }
+
+            def OmniGraphNode "Car3A_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car3A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (360, 720)
+            }
+
+            def OmniGraphNode "Car3A_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car3A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (740, 720)
+            }
+
+            def OmniGraphNode "Car3B_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car3B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1140, -680)
+            }
+
+            def OmniGraphNode "Car3B_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car3B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1520, -680)
+            }
+
+            def OmniGraphNode "Car4A_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car4A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1140, -330)
+            }
+
+            def OmniGraphNode "Car4A_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car4A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1520, -330)
+            }
+
+            def OmniGraphNode "Car4B_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car4B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1140, 20)
+            }
+
+            def OmniGraphNode "Car4B_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car4B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1520, 20)
+            }
+
+            def OmniGraphNode "Car5A_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car5A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1140, 370)
+            }
+
+            def OmniGraphNode "Car5A_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car5A/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1520, 370)
+            }
+
+            def OmniGraphNode "Car5B_Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car5B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1140, 720)
+            }
+
+            def OmniGraphNode "Car5B_Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Car5B/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (1520, 720)
+            }
+
+            def OmniGraphNode "W"
+            {
+                custom token inputs:key = "W" (
+                    allowedTokens = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Apostrophe", "Backslash", "Backspace", "CapsLock", "Comma", "Del", "Down", "End", "Enter", "Equal", "Escape", "F1", "F10", "F11", "F12", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "GraveAccent", "Home", "Insert", "Key0", "Key1", "Key2", "Key3", "Key4", "Key5", "Key6", "Key7", "Key8", "Key9", "Left", "LeftAlt", "LeftBracket", "LeftControl", "LeftShift", "LeftSuper", "Menu", "Minus", "NumLock", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadDel", "NumpadDivide", "NumpadEnter", "NumpadEqual", "NumpadMultiply", "NumpadSubtract", "PageDown", "PageUp", "Pause", "Period", "PrintScreen", "Right", "RightAlt", "RightBracket", "RightControl", "RightShift", "RightSuper", "ScrollLock", "Semicolon", "Slash", "Space", "Tab", "Up"]
+                )
+                token node:type = "omni.graph.nodes.ReadKeyboardState"
+                int node:typeVersion = 1
+                custom bool outputs:altOut
+                custom bool outputs:ctrlOut
+                custom bool outputs:isPressed
+                custom bool outputs:shiftOut
+                uniform float2 ui:nodegraph:node:pos = (-1590, -260)
+            }
+
+            def OmniGraphNode "DoubleW"
+            {
+                custom token inputs:role (
+                    allowedTokens = ["None", "Color", "Frame", "Matrix", "Normal", "Point", "Quaternion", "TexCoord", "Timecode", "Vector"]
+                )
+                custom token inputs:value
+                prepend token inputs:value.connect = </World/Drive/W.outputs:isPressed>
+                token node:type = "omni.graph.nodes.ToDouble"
+                int node:typeVersion = 1
+                custom token outputs:converted
+                uniform float2 ui:nodegraph:node:pos = (-1300, -260)
+            }
+
+            def OmniGraphNode "S"
+            {
+                custom token inputs:key = "S" (
+                    allowedTokens = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Apostrophe", "Backslash", "Backspace", "CapsLock", "Comma", "Del", "Down", "End", "Enter", "Equal", "Escape", "F1", "F10", "F11", "F12", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "GraveAccent", "Home", "Insert", "Key0", "Key1", "Key2", "Key3", "Key4", "Key5", "Key6", "Key7", "Key8", "Key9", "Left", "LeftAlt", "LeftBracket", "LeftControl", "LeftShift", "LeftSuper", "Menu", "Minus", "NumLock", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadDel", "NumpadDivide", "NumpadEnter", "NumpadEqual", "NumpadMultiply", "NumpadSubtract", "PageDown", "PageUp", "Pause", "Period", "PrintScreen", "Right", "RightAlt", "RightBracket", "RightControl", "RightShift", "RightSuper", "ScrollLock", "Semicolon", "Slash", "Space", "Tab", "Up"]
+                )
+                token node:type = "omni.graph.nodes.ReadKeyboardState"
+                int node:typeVersion = 1
+                custom bool outputs:altOut
+                custom bool outputs:ctrlOut
+                custom bool outputs:isPressed
+                custom bool outputs:shiftOut
+                uniform float2 ui:nodegraph:node:pos = (-1590, -90)
+            }
+
+            def OmniGraphNode "DoubleS"
+            {
+                custom token inputs:role (
+                    allowedTokens = ["None", "Color", "Frame", "Matrix", "Normal", "Point", "Quaternion", "TexCoord", "Timecode", "Vector"]
+                )
+                custom token inputs:value
+                prepend token inputs:value.connect = </World/Drive/S.outputs:isPressed>
+                token node:type = "omni.graph.nodes.ToDouble"
+                int node:typeVersion = 1
+                custom token outputs:converted
+                uniform float2 ui:nodegraph:node:pos = (-1300, -90)
+            }
+
+            def OmniGraphNode "Linear"
+            {
+                custom token inputs:a
+                prepend token inputs:a.connect = </World/Drive/DoubleW.outputs:converted>
+                custom token inputs:b
+                prepend token inputs:b.connect = </World/Drive/DoubleS.outputs:converted>
+                token node:type = "omni.graph.nodes.Subtract"
+                int node:typeVersion = 2
+                custom token outputs:difference
+                uniform float2 ui:nodegraph:node:pos = (-1020, -210)
+            }
+
+            def OmniGraphNode "LinearScale"
+            {
+                custom double inputs:value = 4
+                token node:type = "omni.graph.nodes.ConstantDouble"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (-1020, -40)
+            }
+
+            def OmniGraphNode "LinearSpeed"
+            {
+                custom token inputs:a
+                prepend token inputs:a.connect = </World/Drive/Linear.outputs:difference>
+                custom token inputs:b
+                prepend token inputs:b.connect = </World/Drive/LinearScale.inputs:value>
+                token node:type = "omni.graph.nodes.Multiply"
+                int node:typeVersion = 2
+                custom token outputs:product
+                uniform float2 ui:nodegraph:node:pos = (-710, -160)
+            }
+
+            def OmniGraphNode "A"
+            {
+                custom token inputs:key = "A" (
+                    allowedTokens = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Apostrophe", "Backslash", "Backspace", "CapsLock", "Comma", "Del", "Down", "End", "Enter", "Equal", "Escape", "F1", "F10", "F11", "F12", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "GraveAccent", "Home", "Insert", "Key0", "Key1", "Key2", "Key3", "Key4", "Key5", "Key6", "Key7", "Key8", "Key9", "Left", "LeftAlt", "LeftBracket", "LeftControl", "LeftShift", "LeftSuper", "Menu", "Minus", "NumLock", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadDel", "NumpadDivide", "NumpadEnter", "NumpadEqual", "NumpadMultiply", "NumpadSubtract", "PageDown", "PageUp", "Pause", "Period", "PrintScreen", "Right", "RightAlt", "RightBracket", "RightControl", "RightShift", "RightSuper", "ScrollLock", "Semicolon", "Slash", "Space", "Tab", "Up"]
+                )
+                token node:type = "omni.graph.nodes.ReadKeyboardState"
+                int node:typeVersion = 1
+                custom bool outputs:altOut
+                custom bool outputs:ctrlOut
+                custom bool outputs:isPressed
+                custom bool outputs:shiftOut
+                uniform float2 ui:nodegraph:node:pos = (-1590, 210)
+            }
+
+            def OmniGraphNode "DoubleA"
+            {
+                custom token inputs:role (
+                    allowedTokens = ["None", "Color", "Frame", "Matrix", "Normal", "Point", "Quaternion", "TexCoord", "Timecode", "Vector"]
+                )
+                custom token inputs:value
+                prepend token inputs:value.connect = </World/Drive/A.outputs:isPressed>
+                token node:type = "omni.graph.nodes.ToDouble"
+                int node:typeVersion = 1
+                custom token outputs:converted
+                uniform float2 ui:nodegraph:node:pos = (-1300, 210)
+            }
+
+            def OmniGraphNode "D"
+            {
+                custom token inputs:key = "D" (
+                    allowedTokens = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Apostrophe", "Backslash", "Backspace", "CapsLock", "Comma", "Del", "Down", "End", "Enter", "Equal", "Escape", "F1", "F10", "F11", "F12", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "GraveAccent", "Home", "Insert", "Key0", "Key1", "Key2", "Key3", "Key4", "Key5", "Key6", "Key7", "Key8", "Key9", "Left", "LeftAlt", "LeftBracket", "LeftControl", "LeftShift", "LeftSuper", "Menu", "Minus", "NumLock", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadDel", "NumpadDivide", "NumpadEnter", "NumpadEqual", "NumpadMultiply", "NumpadSubtract", "PageDown", "PageUp", "Pause", "Period", "PrintScreen", "Right", "RightAlt", "RightBracket", "RightControl", "RightShift", "RightSuper", "ScrollLock", "Semicolon", "Slash", "Space", "Tab", "Up"]
+                )
+                token node:type = "omni.graph.nodes.ReadKeyboardState"
+                int node:typeVersion = 1
+                custom bool outputs:altOut
+                custom bool outputs:ctrlOut
+                custom bool outputs:isPressed
+                custom bool outputs:shiftOut
+                uniform float2 ui:nodegraph:node:pos = (-1590, 380)
+            }
+
+            def OmniGraphNode "DoubleD"
+            {
+                custom token inputs:role (
+                    allowedTokens = ["None", "Color", "Frame", "Matrix", "Normal", "Point", "Quaternion", "TexCoord", "Timecode", "Vector"]
+                )
+                custom token inputs:value
+                prepend token inputs:value.connect = </World/Drive/D.outputs:isPressed>
+                token node:type = "omni.graph.nodes.ToDouble"
+                int node:typeVersion = 1
+                custom token outputs:converted
+                uniform float2 ui:nodegraph:node:pos = (-1300, 380)
+            }
+
+            def OmniGraphNode "Angular"
+            {
+                custom token inputs:a
+                prepend token inputs:a.connect = </World/Drive/DoubleA.outputs:converted>
+                custom token inputs:b
+                prepend token inputs:b.connect = </World/Drive/DoubleD.outputs:converted>
+                token node:type = "omni.graph.nodes.Subtract"
+                int node:typeVersion = 2
+                custom token outputs:difference
+                uniform float2 ui:nodegraph:node:pos = (-1020, 260)
+            }
+
+            def OmniGraphNode "AngularScale"
+            {
+                custom double inputs:value = 1
+                token node:type = "omni.graph.nodes.ConstantDouble"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (-1020, 430)
+            }
+
+            def OmniGraphNode "AngularSpeed"
+            {
+                custom token inputs:a
+                prepend token inputs:a.connect = </World/Drive/Angular.outputs:difference>
+                custom token inputs:b
+                prepend token inputs:b.connect = </World/Drive/AngularScale.inputs:value>
+                token node:type = "omni.graph.nodes.Multiply"
+                int node:typeVersion = 2
+                custom token outputs:product
+                uniform float2 ui:nodegraph:node:pos = (-710, 310)
+            }
+        }
+
+}

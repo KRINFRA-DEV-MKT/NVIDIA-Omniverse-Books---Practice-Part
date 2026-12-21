@@ -1,0 +1,761 @@
+#usda 1.0
+
+def Xform "World"
+{
+    def Xform "Robot"
+    {
+        def Xform "body"
+        {
+            double3 xformOp:translate = (0, 0, 0.505)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "Cube"
+            {
+                double size = 1
+                float3 xformOp:scale = (2, 1, 0.5)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cylinder "axle_front_left"
+            {
+                uniform token axis = "Y"
+                double height = 0.24
+                double radius = 0.105
+                double3 xformOp:translate = (0.72, 0.5848, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "axle_front_right"
+            {
+                uniform token axis = "Y"
+                double height = 0.24
+                double radius = 0.105
+                double3 xformOp:translate = (0.72, -0.5848, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "axle_rear_left"
+            {
+                uniform token axis = "Y"
+                double height = 0.24
+                double radius = 0.105
+                double3 xformOp:translate = (-0.72, 0.5848, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "axle_rear_right"
+            {
+                uniform token axis = "Y"
+                double height = 0.24
+                double radius = 0.105
+                double3 xformOp:translate = (-0.72, -0.5848, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "nose"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.02, 0.78, 0.08)
+                double3 xformOp:translate = (1.005, 0, 0.07)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "wheel_front_left"
+        {
+            double3 xformOp:translate = (0.72, 0.86, 0.505)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cylinder "tire"
+            {
+                uniform token axis = "Y"
+                double height = 0.42
+                double radius = 0.5
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.04
+                double radius = 0.31
+                double3 xformOp:translate = (0, 0.22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.015, 0.22)
+                double3 xformOp:translate = (0, 0.245, 0.17)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "wheel_front_right"
+        {
+            double3 xformOp:translate = (0.72, -0.86, 0.505)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cylinder "tire"
+            {
+                uniform token axis = "Y"
+                double height = 0.42
+                double radius = 0.5
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.04
+                double radius = 0.31
+                double3 xformOp:translate = (0, -0.22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.015, 0.22)
+                double3 xformOp:translate = (0, -0.245, 0.17)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "wheel_rear_left"
+        {
+            double3 xformOp:translate = (-0.72, 0.86, 0.505)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cylinder "tire"
+            {
+                uniform token axis = "Y"
+                double height = 0.42
+                double radius = 0.5
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.04
+                double radius = 0.31
+                double3 xformOp:translate = (0, 0.22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.015, 0.22)
+                double3 xformOp:translate = (0, 0.245, 0.17)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "wheel_rear_right"
+        {
+            double3 xformOp:translate = (-0.72, -0.86, 0.505)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cylinder "tire"
+            {
+                uniform token axis = "Y"
+                double height = 0.42
+                double radius = 0.5
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.04
+                double radius = 0.31
+                double3 xformOp:translate = (0, -0.22, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.015, 0.22)
+                double3 xformOp:translate = (0, -0.245, 0.17)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Cube "Ground"
+    {
+        double size = 1
+        float3 xformOp:scale = (200, 200, 0.2)
+        double3 xformOp:translate = (0, 0, -0.1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def "Lane"
+    {
+        def Cube "dash_1_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (-9, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_1_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (-9, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_2_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (-6, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_2_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (-6, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_3_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (-3, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_3_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (-3, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_4_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (0, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_4_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (0, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_5_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (3, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_5_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (3, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_6_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (6, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_6_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (6, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_7_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (9, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_7_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (9, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_8_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (12, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_8_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (12, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_9_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (15, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_9_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (15, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_10_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (18, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_10_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (18, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_11_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (21, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_11_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (21, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_12_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (24, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_12_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (24, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_13_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (27, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_13_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (27, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_14_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (30, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_14_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (30, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_15_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (33, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_15_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (33, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_16_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (36, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_16_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (36, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_17_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (39, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_17_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (39, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_18_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (42, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_18_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (42, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_19_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (45, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_19_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (45, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_20_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (48, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_20_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (48, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_21_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (51, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_21_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (51, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_22_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (54, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_22_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (54, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_23_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (57, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_23_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (57, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_24_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (60, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_24_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (60, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_25_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (63, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_25_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (63, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_26_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (66, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_26_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (66, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_27_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (69, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_27_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (69, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_28_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (72, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_28_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (72, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_29_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (75, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_29_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (75, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_30_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (78, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_30_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (78, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_31_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (81, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_31_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (81, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_32_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (84, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_32_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (84, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_33_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (87, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_33_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (87, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_34_0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (90, -1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "dash_34_2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.5, 0.1, 0.002)
+            double3 xformOp:translate = (90, 1.8, 0.001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def DomeLight "Sky"
+    {
+        float inputs:intensity = 350
+    }
+
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 2200
+        float3 xformOp:rotateXYZ = (30, -35, 20)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+}
+

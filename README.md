@@ -6,10 +6,11 @@ Isaac Sim, ROS 2, Omniverse Replicator, Isaac Lab을 활용한 예제를 포함�
 ## 저장소 구성
 
 ```
-Ch.Alpha/   비개발자 대상 Omniverse 워크숍 및 PSK 2일차 실습
+Ch.PSK/   비개발자 대상 Omniverse 워크숍 및 PSK 2일차 실습
 Ch.Beta/    ROS 2 관절 상태 기록·rosbag 재생·Isaac Sim 명령 중계
-Ch.Theta/   충북대학교 Omniverse 2일 교육 (CAD → USD 구조화 → 물리 → Python → Digital Twin)
-Ch.2/   Kuka 로봇 USD 장면 실습
+Ch.CBNU/   충북대학교 Omniverse 2일 교육 (CAD → USD 구조화 → 물리 → Python → Digital Twin)
+Ch.1/   4륜 모바일 로봇과 차량 10대 비교 실습
+Ch.2/   센서 모듈과 USD 구성 실습
 Ch.3/   BX200L 로봇 CAD 및 USD 변환 실습
 Ch.4/   Dofbot 및 TurtleBot3 로봇과 ROS 2 연동 실습
 Ch.5/   Isaac Sim 센서 및 ROS 2 연동 실습
@@ -17,9 +18,9 @@ Ch.6/   Omniverse Replicator를 활용한 합성 데이터셋 생성 실습
 Ch.7/   Isaac Lab 설치 및 강화학습(RL) 실습
 ```
 
-### Ch.Alpha — 실습 중심 워크숍
+### Ch.PSK — 실습 중심 워크숍
 
-[워크숍 시작](Ch.Alpha/START_HERE.md) · [교육생 실습 가이드](Ch.Alpha/docs/PSK_DAY2_LABS.md)
+[워크숍 시작](Ch.PSK/START_HERE.md) · [교육생 실습 가이드](Ch.PSK/docs/PSK_DAY2_LABS.md)
 
 충북대 워크숍 자료와 복구용 USD 장면을 포함하며, PSK 2일차용 GUI 실습·오류 복구·관절 비교·합성 온도 시각화·추가 미션을 제공합니다.
 
@@ -27,15 +28,17 @@ Ch.7/   Isaac Lab 설치 및 강화학습(RL) 실습
 
 [실습 시작](Ch.Beta/START_HERE.md): Ch.5의 JointState 명령 형식으로 모의/실제 관절 상태를 기록하고, rosbag 재생 또는 실시간 중계로 Isaac Sim에 전달합니다.
 
-### Ch.Theta — 충북대학교 Omniverse 교육
+### Ch.CBNU — 충북대학교 Omniverse 교육
 
-[실습 시작](Ch.Theta/START_HERE.md): Day 1(Part 1~6)·Day 2(Part 1~7) 일정에 맞춘 실습입니다. 하나의 공통 장면을 CAD 활용 → USD 구조화 → 기본 물리 → Python 자동화 → 가상 데이터 기반 상태 시각화 순서로 확장합니다. CAD 변환은 GUI와 Python 코드(`scripts/14_cad_convert.py`)로 진행하며, 저장소는 `~/NVIDIA-Omniverse-Books---Practice-Part/`에 둡니다.
+[이틀 진행표](Ch.CBNU/START_HERE.md)에서 Day 1의 CAD·2륜 조립과 Day 2의 물리·Python·Kit-CAE·Nucleus 실습을 진행합니다.
 
-### Ch.2 — Kuka 로봇 장면
+### Ch.1 — 모바일 로봇
 
-| 파일 | 설명 |
-| --- | --- |
-| `KukaArm1.usda` | Kuka 로봇 암을 구성한 USD ASCII 장면 파일 |
+[4륜 로봇 제작](Ch.1/ReadMe.md) · [10대 동시 주행과 마찰·무게중심 비교](Ch.1/Fleet.md)
+
+### Ch.2 — 센서 모듈
+
+`KukaArm1.usda`의 실제 defaultPrim은 `SensorModule`입니다.
 
 ### Ch.3 — BX200L 로봇 CAD 및 USD
 

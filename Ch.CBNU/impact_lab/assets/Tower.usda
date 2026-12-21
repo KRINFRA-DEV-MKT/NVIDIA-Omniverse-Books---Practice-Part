@@ -1,0 +1,80 @@
+#usda 1.0
+(
+    defaultPrim = "Tower"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Tower"
+{
+    def Xform "Structure" (
+        prepend references = @Frame.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "Gauge" (
+        prepend references = @Gauge.usda@
+    )
+    {
+        double3 xformOp:translate = (0.38, -0.13, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "Anvil" (
+        prepend references = @Anvil.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        over "Face" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Tower/Contact>
+        }
+    }
+
+    def Xform "Sensors" (
+        prepend payload = @Instruments.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Ball" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI", "MaterialBindingAPI"]
+    )
+    {
+        rel material:binding:physics = </Tower/Contact>
+        float physics:mass = 1
+        float physxRigidBody:linearDamping = 0
+        color3f[] primvars:displayColor = [(1, 0.34, 0.025)]
+        double radius = 0.12
+        double3 xformOp:translate = (0, 0, 1.35)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Material "Contact" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.35
+        float physics:restitution = 0.15
+        float physics:staticFriction = 0.4
+    }
+
+    def Cube "Pointer"
+    {
+        color3f[] primvars:displayColor = [(1, 0.34, 0.025)]
+        double size = 1
+        float3 xformOp:scale = (0.18, 0.02, 0.026)
+        double3 xformOp:translate = (-0.29, 0.201, 1.23)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+

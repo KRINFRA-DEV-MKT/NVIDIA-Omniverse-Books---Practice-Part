@@ -1,0 +1,154 @@
+#usda 1.0
+
+over "World"
+{
+    over "Robot"
+    {
+        def OmniGraph "ROS2Drive"
+        {
+            token evaluationMode = "Automatic"
+            token evaluator:type = "execution"
+            token fabricCacheBacking = "StageWithoutHistory"
+            int2 fileFormatVersion = (1, 9)
+            token pipelineStage = "pipelineStageSimulation"
+
+            def OmniGraphNode "Tick"
+            {
+                token node:type = "omni.graph.action.OnPlaybackTick"
+                int node:typeVersion = 2
+                custom double outputs:deltaSeconds
+                custom double outputs:frame
+                custom uint outputs:tick (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom double outputs:time
+                uniform float2 ui:nodegraph:node:pos = (-1150, 20)
+            }
+
+            def OmniGraphNode "DifferentialController"
+            {
+                custom double inputs:angularVelocity = 0
+                prepend double inputs:angularVelocity.connect = </World/Robot/ROS2Drive/Angular.outputs:z>
+                custom double inputs:dt
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Robot/ROS2Drive/Twist.outputs:execOut>
+                custom double inputs:linearVelocity = 0
+                prepend double inputs:linearVelocity.connect = </World/Robot/ROS2Drive/Linear.outputs:x>
+                custom double inputs:maxAcceleration
+                custom double inputs:maxAngularAcceleration
+                custom double inputs:maxAngularSpeed
+                custom double inputs:maxDeceleration
+                custom double inputs:maxLinearSpeed
+                custom double inputs:maxWheelSpeed
+                custom double inputs:wheelDistance = 1.72
+                custom double inputs:wheelRadius = 0.5
+                token node:type = "isaacsim.robot.wheeled_robots.DifferentialController"
+                int node:typeVersion = 1
+                custom double[] outputs:velocityCommand
+                uniform float2 ui:nodegraph:node:pos = (-100, 20)
+            }
+
+            def OmniGraphNode "Front"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Robot/ROS2Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_front_left_joint", "wheel_front_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Robot/ROS2Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (300, -140)
+            }
+
+            def OmniGraphNode "Rear"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </World/Robot/ROS2Drive/Tick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames = ["wheel_rear_left_joint", "wheel_rear_right_joint"]
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </World/Robot> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </World/Robot/ROS2Drive/DifferentialController.outputs:velocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+                uniform float2 ui:nodegraph:node:pos = (300, 190)
+            }
+
+            def OmniGraphNode "Twist"
+            {
+                uniform float2 ui:nodegraph:node:pos = (-880, 20)
+                token node:type = "isaacsim.ros2.bridge.ROS2SubscribeTwist"
+                int node:typeVersion = 1
+                custom string inputs:topicName = "/cmd_vel"
+                custom uint64 inputs:queueSize = 1
+                custom uint inputs:execIn
+                prepend uint inputs:execIn.connect = </World/Robot/ROS2Drive/Tick.outputs:tick>
+                custom uint outputs:execOut
+                custom vector3d outputs:linearVelocity
+                custom vector3d outputs:angularVelocity
+            }
+
+            def OmniGraphNode "Linear"
+            {
+                uniform float2 ui:nodegraph:node:pos = (-490, -130)
+                token node:type = "omni.graph.nodes.BreakVector3"
+                int node:typeVersion = 1
+                custom token inputs:tuple
+                prepend token inputs:tuple.connect = </World/Robot/ROS2Drive/Twist.outputs:linearVelocity>
+                custom token outputs:x
+                custom token outputs:y
+                custom token outputs:z
+            }
+
+            def OmniGraphNode "Angular"
+            {
+                uniform float2 ui:nodegraph:node:pos = (-490, 160)
+                token node:type = "omni.graph.nodes.BreakVector3"
+                int node:typeVersion = 1
+                custom token inputs:tuple
+                prepend token inputs:tuple.connect = </World/Robot/ROS2Drive/Twist.outputs:angularVelocity>
+                custom token outputs:x
+                custom token outputs:y
+                custom token outputs:z
+            }
+        }
+    }
+}

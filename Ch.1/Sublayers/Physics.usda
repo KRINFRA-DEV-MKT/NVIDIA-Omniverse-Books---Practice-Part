@@ -1,0 +1,198 @@
+#usda 1.0
+
+over "World"
+{
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    over "Ground" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        rel material:binding:physics = </World/PhysicsMaterials/Friction_60>
+    }
+
+    def "PhysicsMaterials"
+    {
+        def Material "Friction_60" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.6
+            float physics:restitution = 0
+            float physics:staticFriction = 0.6
+        }
+
+        def Material "Friction_40" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.4
+            float physics:restitution = 0
+            float physics:staticFriction = 0.4
+        }
+
+        def Material "Friction_65" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.65
+            float physics:restitution = 0
+            float physics:staticFriction = 0.65
+        }
+    }
+
+    over "Robot" (
+        prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+    )
+    {
+        over "body" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 12
+
+            over "Cube" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/PhysicsMaterials/Friction_40>
+            }
+        }
+
+        over "wheel_front_left" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 3
+
+            def Sphere "contact" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                double radius = 0.5
+                token visibility = "invisible"
+                rel material:binding:physics = </World/PhysicsMaterials/Friction_65>
+            }
+        }
+
+        over "wheel_front_right" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 3
+
+            def Sphere "contact" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                double radius = 0.5
+                token visibility = "invisible"
+                rel material:binding:physics = </World/PhysicsMaterials/Friction_65>
+            }
+        }
+
+        over "wheel_rear_left" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 3
+
+            def Sphere "contact" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                double radius = 0.5
+                token visibility = "invisible"
+                rel material:binding:physics = </World/PhysicsMaterials/Friction_65>
+            }
+        }
+
+        over "wheel_rear_right" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 3
+
+            def Sphere "contact" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                double radius = 0.5
+                token visibility = "invisible"
+                rel material:binding:physics = </World/PhysicsMaterials/Friction_65>
+            }
+        }
+
+        def "Joints"
+        {
+            def PhysicsRevoluteJoint "wheel_front_left_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 10000
+                float drive:angular:physics:maxForce = 35
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/body>
+                rel physics:body1 = </World/Robot/wheel_front_left>
+                point3f physics:localPos0 = (0.72, 0.86, 0)
+                point3f physics:localPos1 = (0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "wheel_front_right_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 10000
+                float drive:angular:physics:maxForce = 35
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/body>
+                rel physics:body1 = </World/Robot/wheel_front_right>
+                point3f physics:localPos0 = (0.72, -0.86, 0)
+                point3f physics:localPos1 = (0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "wheel_rear_left_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 10000
+                float drive:angular:physics:maxForce = 35
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/body>
+                rel physics:body1 = </World/Robot/wheel_rear_left>
+                point3f physics:localPos0 = (-0.72, 0.86, 0)
+                point3f physics:localPos1 = (0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "wheel_rear_right_joint" (
+                prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            )
+            {
+                float drive:angular:physics:damping = 10000
+                float drive:angular:physics:maxForce = 35
+                float drive:angular:physics:stiffness = 0
+                float drive:angular:physics:targetVelocity = 0
+                uniform token drive:angular:physics:type = "force"
+                uniform token physics:axis = "Y"
+                rel physics:body0 = </World/Robot/body>
+                rel physics:body1 = </World/Robot/wheel_rear_right>
+                point3f physics:localPos0 = (-0.72, -0.86, 0)
+                point3f physics:localPos1 = (0, 0, 0)
+            }
+        }
+    }
+}
+
