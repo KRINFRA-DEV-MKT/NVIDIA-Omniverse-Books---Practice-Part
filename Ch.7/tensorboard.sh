@@ -33,7 +33,7 @@ echo "[INFO] Log directory specification: $LOGDIR_SPEC"
 echo "[INFO] Port: $PORT"
 echo "[INFO] URL: http://localhost:$PORT"
 
-./isaaclab.sh -p -m tensorboard.main \
+./.venv/bin/isaaclab -p -m tensorboard.main \
     --logdir_spec "$LOGDIR_SPEC" \
     --host "$HOST" \
     --port "$PORT"

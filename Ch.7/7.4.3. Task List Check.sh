@@ -1,5 +1,5 @@
 cd $HOME/IsaacLab
-./isaaclab.sh -p \
+./.venv/bin/isaaclab -p \
   scripts/environments/list_envs.py \
   --keyword Cartpole
   

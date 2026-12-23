@@ -1,5 +1,5 @@
 cd $HOME/IsaacLab
-./isaaclab.sh -p -c "
+./.venv/bin/isaaclab -p -c "
 import sys
 from importlib.metadata import version
 
@@ -14,6 +14,5 @@ for pkg in ['isaacsim', 'isaaclab', 'torch', 'torchvision', 'lazy_loader']:
 "
 
 cd $HOME/IsaacLab
-./isaaclab.sh -p \
-  scripts/tutorials/00_sim/create_empty.py \
-  --viz kit
+./.venv/bin/isaaclab -p \
+  scripts/tutorials/00_sim/create_empty.py

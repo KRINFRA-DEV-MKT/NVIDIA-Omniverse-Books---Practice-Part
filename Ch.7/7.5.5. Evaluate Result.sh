@@ -1,8 +1,7 @@
 cd $HOME/IsaacLab
-source env_isaaclab/bin/activate
-./isaaclab.sh play --rl_library rsl_rl \
-  --task=Isaac-Cartpole-Direct-v0 \
+./.venv/bin/isaaclab play --rl_library rsl_rl \
+  --task=Isaac-Cartpole-Direct \
   --num_envs=1 \
   --seed=1001 \
-  --visualizer kit physics=physx
+  --visualizer kit physics=isaacsim_physx
   

@@ -1,5 +1,5 @@
 cd ~/IsaacLab && PYTHONPATH="$HOME" \
-  ./isaaclab.sh train \
+  ./.venv/bin/isaaclab train \
   --rl_library rsl_rl \
   --task Dofbot-V2-PickPlace-Reach-Direct-v0 \
   --external_callback dofbot_rl.tasks.register_tasks \
