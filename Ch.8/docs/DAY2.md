@@ -7,7 +7,7 @@
 - 강사 PC에서 ROS 2 Bridge를 확인하고 저장소 루트에서 `bash Ch.1/ROS_CONTROL.sh`를 미리 실행합니다. 첫 설치에는 관리자 권한과 네트워크가 필요합니다. 여러 PC가 같은 토픽을 공유하면 강사 한 대만 송신합니다.
 - Nucleus의 조별 쓰기 권한과 업로드한 파일의 외부 참조를 확인합니다. 공용 원본은 보존합니다. 실습용 [Team](../impact_lab/Team.usda)도 준비합니다.
 - [Kit-CAE 준비](../cae/README.md)를 미리 마칩니다. 예제 3·4는 Downloads/kit_cae_user_guide_data/examples 원본에서 진행합니다. [상세 가이드](KIT_CAE.md) 6·7절을 강사 PC에서 먼저 따라가세요.
-- `bash Ch.CBNU/RUN_CNC.sh --check`로 CNC PASS를 확인합니다. GPU 여유가 적으면 앱을 순차 실행합니다.
+- `bash Ch.8/RUN_CNC.sh --check`로 CNC PASS를 확인합니다. GPU 여유가 적으면 앱을 순차 실행합니다.
 
 ## 09:30~11:00 · 같은 명령에서 같은 움직임이 나올까?
 
@@ -46,8 +46,8 @@
 
 1. **15:15~15:35** · Isaac Sim에서 로컬 DropLab을 열고 Script Editor로 [18번](../scripts/18_inspect_lab.py)을 실행합니다. Stage에서 B를 찾아 출력값과 대조합니다. `prim.GetName() == "Ball"` 조건에 `and str(prim.GetPath()) == "/World/B/Ball"`을 추가해 한 대만 조회합니다.
 2. **15:35~15:55** · 원본 DropLab을 다시 열고 Stop에서 [15번](../scripts/15_drop_setup.py)으로 조건을 설정한 뒤 [16번](../scripts/16_drop_measure.py)으로 측정합니다. [낙하 시험 상세](MECHANICS.md)의 예측식과 gap.svg를 대조합니다. 공동 편집한 Team에는 적용하지 않습니다.
-3. **15:55~16:10** · `bash Ch.CBNU/RUN_CNC.sh`로 [CNC 셀](../exts/cbnu.cnc/README.md)을 엽니다. Contour.nc를 고정하고 Normal과 Fault를 비교합니다. 경보 상태에서 18번 원본을 다시 실행해 lab:state와 lab:alarm을 찾습니다. Script Editor가 없는 실행 환경에서는 Stage의 /World/CNC 속성으로 확인합니다.
-4. **16:10~16:30** · [파서](../exts/cbnu.cnc/cbnu/cnc/nc_parser.py)의 이동 구간 생성 → [Process Executor](../exts/cbnu.cnc/cbnu/cnc/process.py)의 fault와 _advance → [Prim Manager](../exts/cbnu.cnc/cbnu/cnc/prim_manager.py)의 속성 변경 순으로 따라갑니다. 각 단계에서 NC 한 줄, CSV 한 행, 화면의 한 부품을 짚습니다.
+3. **15:55~16:10** · `bash Ch.8/RUN_CNC.sh`로 [CNC 셀](../exts/krinfra.cnc/README.md)을 엽니다. Contour.nc를 고정하고 Normal과 Fault를 비교합니다. 경보 상태에서 18번 원본을 다시 실행해 lab:state와 lab:alarm을 찾습니다. Script Editor가 없는 실행 환경에서는 Stage의 /World/CNC 속성으로 확인합니다.
+4. **16:10~16:30** · [파서](../exts/krinfra.cnc/krinfra/cnc/nc_parser.py)의 이동 구간 생성 → [Process Executor](../exts/krinfra.cnc/krinfra/cnc/process.py)의 fault와 _advance → [Prim Manager](../exts/krinfra.cnc/krinfra/cnc/prim_manager.py)의 속성 변경 순으로 따라갑니다. 각 단계에서 NC 한 줄, CSV 한 행, 화면의 한 부품을 짚습니다.
 5. **16:30~16:45** · 10초와 19초의 공구 위치, 온도, 진동을 비교합니다. 19초에 Acknowledge를 눌러 재개합니다. 모의 신호가 정상으로 돌아와도 경보가 유지되는 이유와 TEMP 코드만으로 원인을 단정할 수 없는 이유를 설명합니다.
 6. **16:45~17:00** · 조별 30초 발표와 Q&A. “우리 설비의 ___에 ___ 센서를 달고, ___ 값이 변하면 USD의 ___에 표시하겠습니다. 원인 확인을 위해 ___도 측정하겠습니다.”로 마칩니다.
 

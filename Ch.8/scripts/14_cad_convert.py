@@ -20,7 +20,7 @@ def main():
     import omni.kit.app
     from pxr import Usd, UsdGeom
 
-    ROOT = Path.home() / "NVIDIA-Omniverse-Books---Practice-Part" / "Ch.CBNU"
+    ROOT = Path.home() / "NVIDIA-Omniverse-Books---Practice-Part" / "Ch.8"
     INPUT = ROOT / "shared/assets/cad/BX200L-C001.stp"
     OUTPUT = ROOT / "outputs/cad_import.usd"     # 원본 USD와 다른 이름으로 저장합니다.
     REFERENCE = ROOT / "shared/assets/cad/BX200L-C001.usd"

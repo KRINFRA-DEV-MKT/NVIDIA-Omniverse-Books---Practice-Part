@@ -5,8 +5,8 @@ def main():
     import omni.usd
     import omni.timeline
     # CSV・저장 경로
-    # 고정 위치: ~/NVIDIA-Omniverse-Books---Practice-Part/Ch.CBNU
-    ROOT = Path.home() / "NVIDIA-Omniverse-Books---Practice-Part" / "Ch.CBNU"
+    # 고정 위치: ~/NVIDIA-Omniverse-Books---Practice-Part/Ch.8
+    ROOT = Path.home() / "NVIDIA-Omniverse-Books---Practice-Part" / "Ch.8"
     if not (ROOT / "shared/data").is_dir():
         ROOT = None  # 다른 위치에 두었다면 열린 장면에서 찾습니다.
     if ROOT is None:
@@ -15,10 +15,10 @@ def main():
         ROOT = next((p for p in Path(file_path).parents
                      if (p / "checkpoints").is_dir() and (p / "shared/data").is_dir()), None) if file_path else None
     if ROOT is None:
-        raise RuntimeError("Ch.CBNU의 장면을 열거나 이 파일의 ROOT를 지정하세요.")
+        raise RuntimeError("Ch.8의 장면을 열거나 이 파일의 ROOT를 지정하세요.")
     ROOT = Path(ROOT).expanduser().resolve()
     if not (ROOT / "shared/data").is_dir():
-        raise RuntimeError("ROOT는 shared/data를 포함한 Ch.CBNU 폴더여야 합니다.")
+        raise RuntimeError("ROOT는 shared/data를 포함한 Ch.8 폴더여야 합니다.")
     def save_result(stage, name):
         if Path(name).name != name or not name.endswith(".usda"):
             raise ValueError("파일 이름만 지정하세요. 확장자는 .usda입니다.")

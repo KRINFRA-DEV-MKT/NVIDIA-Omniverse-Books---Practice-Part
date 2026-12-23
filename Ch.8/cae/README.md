@@ -4,10 +4,10 @@
 
 ## 강사 준비 · 수업 시작 전
 
-이 PC에는 Kit-CAE 3.0.1과 샘플이 준비되어 있습니다. 다른 PC는 동일한 샘플 폴더 구조를 준비합니다. 강사가 한 번 실행해 둔 장면은 `Ch.CBNU/outputs/cae/`에 있습니다. 저장소로 옮길 때 이 출력 폴더는 Git에서 제외됩니다. 각 PC의 저장소 루트에서 다음 명령으로 다시 생성할 수 있습니다.
+이 PC에는 Kit-CAE 3.0.1과 샘플이 준비되어 있습니다. 다른 PC는 동일한 샘플 폴더 구조를 준비합니다. 강사가 한 번 실행해 둔 장면은 `Ch.8/outputs/cae/`에 있습니다. 저장소로 옮길 때 이 출력 폴더는 Git에서 제외됩니다. 각 PC의 저장소 루트에서 다음 명령으로 다시 생성할 수 있습니다.
 
 ```bash
-./Ch.CBNU/cae/PREPARE.sh "$HOME/Downloads/kit_cae_user_guide_data"
+./Ch.8/cae/PREPARE.sh "$HOME/Downloads/kit_cae_user_guide_data"
 ~/kit-cae/_build/linux-x86_64/release/omni.cae.kit.sh
 ```
 
@@ -27,7 +27,7 @@ Kit-CAE용 장면은 원본 데이터와 전용 Operator가 필요합니다. 오
 
 ## 선택 10분 · 센서 한 개로 고장 위치까지 알 수 있을까?
 
-[CNC 셀 실습](../exts/cbnu.cnc/README.md)을 실행합니다. 정상 운전 3분, 동일 경로에 이상 신호 적용 4분, 로그 판독 3분으로 진행합니다. “온도와 진동이 함께 상승했을 때 화면의 경보 하나만으로 고장 원인을 단정할 수 있을까요?”를 묻습니다.
+[CNC 셀 실습](../exts/krinfra.cnc/README.md)을 실행합니다. 정상 운전 3분, 동일 경로에 이상 신호 적용 4분, 로그 판독 3분으로 진행합니다. “온도와 진동이 함께 상승했을 때 화면의 경보 하나만으로 고장 원인을 단정할 수 있을까요?”를 묻습니다.
 
 **CNC 실행이 어려운 PC의 대체 실습**
 

@@ -6,14 +6,14 @@ from isaacsim import SimulationApp
 
 EXTS = Path(__file__).resolve().parent
 check = sys.argv.pop() == "--check"
-app = SimulationApp({"headless": check, "extra_args": ["--ext-folder", str(EXTS), "--enable", "cbnu.cnc"]})
+app = SimulationApp({"headless": check, "extra_args": ["--ext-folder", str(EXTS), "--enable", "krinfra.cnc"]})
 status = 0
 try:
     import omni.usd
-    from cbnu.cnc import extension
+    from krinfra.cnc import extension
 
     ctx = omni.usd.get_context()
-    ctx.open_stage(str(EXTS/"cbnu.cnc"/"CNC_Cell.usda"))
+    ctx.open_stage(str(EXTS/"krinfra.cnc"/"CNC_Cell.usda"))
     for _ in range(12):
         app.update()
     ui = extension.instance

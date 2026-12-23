@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
-from cbnu.cnc.process import ProcessExecutor
-from cbnu.cnc.nc_parser import build_execution_queue
+from krinfra.cnc.process import ProcessExecutor
+from krinfra.cnc.nc_parser import build_execution_queue
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 

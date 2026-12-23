@@ -24,7 +24,7 @@ class Extension(omni.ext.IExt):
         self.ctx = omni.usd.get_context()
         self.manager = self.process = None
         self.rows = []
-        self.window = ui.Window("CBNU CNC Lab", width=385, height=410, visible=True)
+        self.window = ui.Window("KRINFRA CNC Lab", width=385, height=410, visible=True)
         with self.window.frame:
             with ui.VStack(spacing=6, height=0):
                 ui.Label("  CNC 03    /    VIRTUAL MILL", style={"font_size":19}, height=28)
@@ -43,10 +43,10 @@ class Extension(omni.ext.IExt):
                 self.readout = ui.Label("", height=118)
                 ui.Button("Export CSV", height=27, clicked_fn=self.export)
                 self.message = ui.Label("  Select program and press Start.", word_wrap=True, height=43)
-        self.menu = [MenuItemDescription(name="CBNU CNC Lab", onclick_fn=self.show)]
+        self.menu = [MenuItemDescription(name="KRINFRA CNC Lab", onclick_fn=self.show)]
         add_menu_items(self.menu, "Tools")
         self.subscription = omni.kit.app.get_app().get_update_event_stream().create_subscription_to_pop(
-            self.update, name="CBNU CNC playback")
+            self.update, name="KRINFRA CNC playback")
         instance = self
 
     def show(self):
