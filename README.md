@@ -95,7 +95,7 @@ Ch.8/   Omniverse 2일 기초 교육: CAD → USD 구조화 → 물리 → Pytho
 | `7.5.3. Headless.sh` | 화면 없이(Headless) 학습 실행 |
 | `7.5.4. Play Result.sh` | 학습된 정책(policy)을 재생(play)하는 예제 |
 | `7.5.5. Evaluate Result.sh` | 학습 결과를 평가하는 예제 |
-| `7.7.1. Dofbot Ready.sh` | `~/dofbot_rl` 저장소 준비 (교재 확인 Commit `bc558b5` 고정) |
+| `7.7.1. Dofbot Ready.sh` | `~/dofbot_rl` 저장소 준비 (Isaac Lab 3.1.0용 Commit `a91e937` 고정, 교재의 `bc558b5`는 3.0용) |
 | `7.7.2. Dofbot RL.sh` | Dofbot Pick–Place reach Stage 학습 실행 (`rsl_rl`, 200 Iteration) |
 | `7.7.3. Dofbot Play.sh` | `~/dofbot_rl/train_result`에 포함된 학습 완료 정책 재생 |
 | `tensorboard.sh` | Isaac Lab 로그와 `~/dofbot_rl/train_result`를 TensorBoard로 확인 |

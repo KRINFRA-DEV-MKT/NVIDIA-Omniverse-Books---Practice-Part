@@ -3,7 +3,7 @@ if [ -e "$HOME/dofbot_rl" ]; then
 else
   git clone https://github.com/sybaekrinfra/dofbot_rl.git "$HOME/dofbot_rl"
   git -C "$HOME/dofbot_rl" checkout --detach \
-    bc558b5d50ab5e5db938a74e65eccc160132b662
+    a91e93706738640c2190e28f28e2af5f066aee72
 fi
 
 git -C "$HOME/dofbot_rl" remote get-url origin
